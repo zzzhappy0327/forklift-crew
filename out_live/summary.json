@@ -1,0 +1,81 @@
+{
+ "tasks": {
+  "T1": {
+   "status": "passed",
+   "rounds": 3
+  },
+  "T2": {
+   "status": "passed",
+   "rounds": 2
+  },
+  "T3": {
+   "status": "passed",
+   "rounds": 2
+  },
+  "T4": {
+   "status": "passed",
+   "rounds": 1
+  }
+ },
+ "race": {
+  "task": "T4",
+  "winner": "recursive_descent",
+  "results": {
+   "recursive_descent": {
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "median_ms": 0.04553723000000195,
+    "stress_median_ms": 10.41498549999993
+   },
+   "shunting_yard": {
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "median_ms": 0.045053999999999185,
+    "stress_median_ms": 10.640876599999949
+   }
+  }
+ },
+ "final_gate_passed": true,
+ "final_files": [
+  "minisheet/__init__.py",
+  "minisheet/ast.py",
+  "minisheet/errors.py",
+  "minisheet/evaluator.py",
+  "minisheet/lexer.py",
+  "minisheet/parser.py",
+  "minisheet/sheet.py"
+ ],
+ "live": {
+  "disk_id": "dsk-00000000002b1155",
+  "disk_name": "forklift-crew-1797224323",
+  "llm": {
+   "calls": 10,
+   "input_tokens": 68837,
+   "output_tokens": 20199,
+   "est_cost_usd": 0.808
+  },
+  "sandbox_showpiece": {
+   "attempted": true,
+   "sandbox_id": "01a272f4-c3ad-7f21-88da-58034f715b52",
+   "mounted_booted_status": "running",
+   "mounted_stopped_status": "stopping",
+   "mounted_restarted_status": "running",
+   "fork_source_id": "01a272f4-f676-7891-954e-c20636f864ac",
+   "plain_booted_status": "running",
+   "fork_id": "01a272f5-246e-76dc-a27c-408b7189f4b8",
+   "fork_status": "pending"
+  },
+  "verification": {
+   "final_files_match": true,
+   "final_files_on_disk": [
+    "minisheet/__init__.py",
+    "minisheet/ast.py",
+    "minisheet/errors.py",
+    "minisheet/evaluator.py",
+    "minisheet/lexer.py",
+    "minisheet/parser.py",
+    "minisheet/sheet.py"
+   ]
+  }
+ }
+}

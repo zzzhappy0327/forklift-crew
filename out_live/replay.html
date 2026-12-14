@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>Forklift Crew — Replay</title>
+<style>
+body { font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: #0d1117; color: #e6edf3; margin: 2rem auto; max-width: 1100px;
+  padding: 0 1rem; }
+h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 2rem;
+  border-bottom: 1px solid #30363d; padding-bottom: .3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+td, th { border: 1px solid #30363d; padding: .3rem .5rem;
+  text-align: left; vertical-align: top; }
+th { background: #161b22; }
+code { color: #79c0ff; word-break: break-all; }
+.kind { padding: .05rem .4rem; border-radius: .5rem; background: #21262d; }
+.k-gate_rejected { background: #5a1d1d; }
+.k-gate_passed, .k-task_passed, .k-final_gate { background: #1d4d2b; }
+.k-race_decided { background: #4d3d1d; }
+.badge { font-size: 1rem; padding: .2rem .6rem; border-radius: .5rem;
+  background: #1d4d2b; }
+.badge.bad { background: #5a1d1d; }
+</style></head><body>
+<h1>🚜 Forklift Crew — 建造回放</h1>
+<p>事件 32 条 · 打回 4 次 ·
+竞速胜者 <b>recursive_descent</b> ·
+最终门禁 <span class="badge ">
+PASS</span></p>
+<p style="color:#8b949e">生成于 2026-12-14T05:10:06 ·
+全部通信经一块共享 Archil 持久盘，事件日志即审计链。</p>
+
+<h2>任务状态</h2>
+<table><tr><th>任务</th><th>状态</th><th>门禁轮次</th></tr><tr><td>T1</td><td>passed</td><td>3</td></tr>
+<tr><td>T2</td><td>passed</td><td>2</td></tr>
+<tr><td>T3</td><td>passed</td><td>2</td></tr>
+<tr><td>T4</td><td>passed</td><td>1</td></tr></table>
+
+<h2>分叉竞速（同测试定胜负，平局比基准耗时）</h2>
+<table><tr><th>策略</th><th>测试通过</th><th>测试失败</th>
+<th>常规基准 ms/次</th><th>长公式基准 ms/次</th><th></th></tr><tr><td>recursive_descent</td><td>10</td><td>0</td><td>0.046</td><td>10.415</td><td>🏆 winner</td></tr>
+<tr><td>shunting_yard</td><td>10</td><td>0</td><td>0.045</td><td>10.641</td><td></td></tr></table>
+
+<h2>门禁打回记录</h2>
+<ul><li><b>T1</b> round 1<ul><li><code>TEST: tests/test_lexer_parser.py::test_tokenize_numbers_refs_ops - Assertion...</code></li><li><code>TEST: tests/test_lexer_parser.py::test_tokenize_range_and_func - AssertionEr...</code></li><li><code>TEST: tests/test_lexer_parser.py::test_tokenize_ignores_whitespace_and_case</code></li><li><code>DETAIL: AssertionError: assert [&#x27;REF&#x27;, &#x27;+&#x27;, ...&#x27;, &#x27;*&#x27;, &#x27;REF&#x27;] == [&#x27;REF&#x27;, &#x27;OP&#x27;,..., &#x27;OP&#x27;, &#x27;REF&#x27;]</code></li><li><code>DETAIL: At index 1 diff: &#x27;+&#x27; != &#x27;OP&#x27;</code></li><li><code>DETAIL: Full diff: (-: missing in left side, +: extra in left side)</code></li><li><code>DETAIL: [</code></li><li><code>DETAIL: &#x27;REF&#x27;,</code></li><li><code>DETAIL: -     &#x27;OP&#x27;,...</code></li><li><code>DETAIL: ...Full output truncated, use &#x27;-vv&#x27; to show</code></li><li><code>DETAIL: AssertionError: assert [&#x27;IDENT&#x27;, &#x27;(&#x27;...&#x27;, &#x27;REF&#x27;, &#x27;)&#x27;] == [&#x27;FUNC&#x27;, &#x27;LPA...EF&#x27;, &#x27;RPAREN&#x27;]</code></li><li><code>DETAIL: At index 0 diff: &#x27;IDENT&#x27; != &#x27;FUNC&#x27;</code></li><li><code>DETAIL: -     &#x27;FUNC&#x27;,</code></li><li><code>DETAIL: -     &#x27;LPAREN&#x27;,...</code></li><li><code>DETAIL: AssertionError: assert (&#x27;IDENT&#x27; == &#x27;FUNC&#x27;</code></li></ul></li>
+<li><b>T1</b> round 2<ul><li><code>TEST: tests/test_lexer_parser.py::test_tokenize_numbers_refs_ops - Assertion...</code></li><li><code>DETAIL: AssertionError: assert &#x27;2.5&#x27; == 2.5</code></li><li><code>DETAIL: +  where &#x27;2.5&#x27; = Token(kind=&#x27;NUMBER&#x27;, value=&#x27;2.5&#x27;, pos=3).value</code></li></ul></li>
+<li><b>T2</b> round 1<ul><li><code>TEST: tests/test_evaluator.py::test_range_outside_call_is_value_error - Asse...</code></li><li><code>DETAIL: AssertionError: assert &#x27;#NAME?&#x27; == &#x27;#VALUE!&#x27;</code></li><li><code>DETAIL: - #VALUE!</code></li><li><code>DETAIL: + #NAME?</code></li></ul></li>
+<li><b>T3</b> round 1<ul><li><code>TEST: tests/test_sheet.py::test_ranges_and_functions - TypeError: Sheet.get....</code></li><li><code>TEST: tests/test_sheet.py::test_range_skips_text_and_empty - TypeError: Shee...</code></li><li><code>DETAIL: TypeError: Sheet.get.&lt;locals&gt;.resolve() missing 1 required positional argument: &#x27;path&#x27;</code></li><li><code>TRACE: minisheet/sheet.py:104</code></li><li><code>TRACE: minisheet/sheet.py:95</code></li><li><code>TRACE: minisheet/evaluator.py:66</code></li><li><code>TRACE: minisheet/sheet.py:89</code></li></ul></li></ul>
+
+<h2>最终产物</h2>
+<ul><li><code>minisheet/__init__.py</code></li>
+<li><code>minisheet/ast.py</code></li>
+<li><code>minisheet/errors.py</code></li>
+<li><code>minisheet/evaluator.py</code></li>
+<li><code>minisheet/lexer.py</code></li>
+<li><code>minisheet/parser.py</code></li>
+<li><code>minisheet/sheet.py</code></li></ul>
+
+<h2>事件时间线</h2>
+<table><tr><th>#</th><th>相对时间</th><th>事件</th><th>详情</th></tr>
+<tr><td>1</td><td>+0.0s</td><td><span class='kind k-run_started'>run_started</span></td><td><code>{&quot;project&quot;: &quot;minisheet&quot;, &quot;tasks&quot;: [&quot;T1&quot;, &quot;T2&quot;, &quot;T3&quot;, &quot;T4&quot;]}</code></td></tr>
+<tr><td>2</td><td>+1.3s</td><td><span class='kind k-task_dispatched'>task_dispatched</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;title&quot;: &quot;词法与语法解析（errors/ast/lexer/parser）&quot;, &quot;files&quot;: [&quot;minisheet/errors.py&quot;, &quot;minisheet/ast.py&quot;, &quot;minisheet/lexer.py&quot;, &quot;minisheet/parser.py&quot;]}</code></td></tr>
+<tr><td>3</td><td>+62.3s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;worker&quot;: &quot;worker-1&quot;, &quot;round&quot;: 1}</code></td></tr>
+<tr><td>4</td><td>+68.3s</td><td><span class='kind k-gate_rejected'>gate_rejected</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;round&quot;: 1, &quot;failures&quot;: [&quot;TEST: tests/test_lexer_parser.py::test_tokenize_numbers_refs_ops - Assertion...&quot;, &quot;TEST: tests/test_lexer_parser.py::test_tokenize_range_and_func - AssertionEr...&quot;, &quot;TEST: tests/test_lexer_parser.py::test_tokenize_ignores_whitespace_and_case&quot;, &quot;DETAIL: AssertionError: assert [&#x27;REF&#x27;, &#x27;+&#x27;, ...&#x27;, &#x27;*&#x27;, &#x27;REF&#x27;] == [&#x27;REF&#x27;, &#x27;OP&#x27;,..., &#x27;OP&#x27;, &#x27;REF&#x27;]&quot;, &quot;DETAIL: At index 1 diff: &#x27;+&#x27; != &#x27;OP&#x27;&quot;, &quot;DETAIL: Full diff: (-: missing in left side, +: extra in left side)&quot;, &quot;DETAIL: [&quot;, &quot;DETAIL: &#x27;REF&#x27;,&quot;, &quot;DETAIL: -     &#x27;OP&#x27;,...&quot;, &quot;DETAIL: ...Full output truncated, use &#x27;-vv&#x27; to show&quot;, &quot;DETAIL: AssertionError: assert [&#x27;IDENT&#x27;, &#x27;(&#x27;...&#x27;, &#x27;REF&#x27;, &#x27;)&#x27;] == [&#x27;FUNC&#x27;, &#x27;LPA...EF&#x27;, &#x27;RPAREN&#x27;]&quot;, &quot;DETAIL: At index 0 diff: &#x27;IDENT&#x27; != &#x27;FUNC&#x27;&quot;, &quot;DETAIL: -     &#x27;FUNC&#x27;,&quot;, &quot;DETAIL: -     &#x27;LPAREN&#x27;,...&quot;, &quot;DETAIL: AssertionError: assert (&#x27;IDENT&#x27; == &#x27;FUNC&#x27;&quot;], &quot;pytest&quot;: &quot;========================= 3 failed, 7 passed in 0.08s ==========================&quot;}</code></td></tr>
+<tr><td>5</td><td>+120.5s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;worker&quot;: &quot;worker-2&quot;, &quot;round&quot;: 2}</code></td></tr>
+<tr><td>6</td><td>+126.6s</td><td><span class='kind k-gate_rejected'>gate_rejected</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;round&quot;: 2, &quot;failures&quot;: [&quot;TEST: tests/test_lexer_parser.py::test_tokenize_numbers_refs_ops - Assertion...&quot;, &quot;DETAIL: AssertionError: assert &#x27;2.5&#x27; == 2.5&quot;, &quot;DETAIL: +  where &#x27;2.5&#x27; = Token(kind=&#x27;NUMBER&#x27;, value=&#x27;2.5&#x27;, pos=3).value&quot;], &quot;pytest&quot;: &quot;========================= 1 failed, 9 passed in 0.08s ==========================&quot;}</code></td></tr>
+<tr><td>7</td><td>+190.7s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;worker&quot;: &quot;worker-3&quot;, &quot;round&quot;: 3}</code></td></tr>
+<tr><td>8</td><td>+200.3s</td><td><span class='kind k-gate_passed'>gate_passed</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;round&quot;: 3, &quot;pytest&quot;: &quot;============================== 10 passed in 0.07s ==============================&quot;}</code></td></tr>
+<tr><td>9</td><td>+200.9s</td><td><span class='kind k-task_passed'>task_passed</span></td><td><code>{&quot;task&quot;: &quot;T1&quot;, &quot;round&quot;: 3}</code></td></tr>
+<tr><td>10</td><td>+202.1s</td><td><span class='kind k-task_dispatched'>task_dispatched</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;title&quot;: &quot;求值器（evaluator）&quot;, &quot;files&quot;: [&quot;minisheet/evaluator.py&quot;]}</code></td></tr>
+<tr><td>11</td><td>+233.1s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;worker&quot;: &quot;worker-1&quot;, &quot;round&quot;: 1}</code></td></tr>
+<tr><td>12</td><td>+239.6s</td><td><span class='kind k-gate_rejected'>gate_rejected</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;round&quot;: 1, &quot;failures&quot;: [&quot;TEST: tests/test_evaluator.py::test_range_outside_call_is_value_error - Asse...&quot;, &quot;DETAIL: AssertionError: assert &#x27;#NAME?&#x27; == &#x27;#VALUE!&#x27;&quot;, &quot;DETAIL: - #VALUE!&quot;, &quot;DETAIL: + #NAME?&quot;], &quot;pytest&quot;: &quot;========================= 1 failed, 7 passed in 0.09s ==========================&quot;}</code></td></tr>
+<tr><td>13</td><td>+297.3s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;worker&quot;: &quot;worker-2&quot;, &quot;round&quot;: 2}</code></td></tr>
+<tr><td>14</td><td>+300.6s</td><td><span class='kind k-baseline_patched'>baseline_patched</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;file&quot;: &quot;minisheet/parser.py&quot;, &quot;round&quot;: 2}</code></td></tr>
+<tr><td>15</td><td>+308.8s</td><td><span class='kind k-gate_passed'>gate_passed</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;round&quot;: 2, &quot;pytest&quot;: &quot;============================== 8 passed in 0.07s ===============================&quot;}</code></td></tr>
+<tr><td>16</td><td>+309.5s</td><td><span class='kind k-task_passed'>task_passed</span></td><td><code>{&quot;task&quot;: &quot;T2&quot;, &quot;round&quot;: 2}</code></td></tr>
+<tr><td>17</td><td>+310.9s</td><td><span class='kind k-task_dispatched'>task_dispatched</span></td><td><code>{&quot;task&quot;: &quot;T3&quot;, &quot;title&quot;: &quot;网格、依赖求值与循环检测（sheet）&quot;, &quot;files&quot;: [&quot;minisheet/sheet.py&quot;, &quot;minisheet/__init__.py&quot;]}</code></td></tr>
+<tr><td>18</td><td>+370.8s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T3&quot;, &quot;worker&quot;: &quot;worker-3&quot;, &quot;round&quot;: 1}</code></td></tr>
+<tr><td>19</td><td>+378.6s</td><td><span class='kind k-gate_rejected'>gate_rejected</span></td><td><code>{&quot;task&quot;: &quot;T3&quot;, &quot;round&quot;: 1, &quot;failures&quot;: [&quot;TEST: tests/test_sheet.py::test_ranges_and_functions - TypeError: Sheet.get....&quot;, &quot;TEST: tests/test_sheet.py::test_range_skips_text_and_empty - TypeError: Shee...&quot;, &quot;DETAIL: TypeError: Sheet.get.&lt;locals&gt;.resolve() missing 1 required positional argument: &#x27;path&#x27;&quot;, &quot;TRACE: minisheet/sheet.py:104&quot;, &quot;TRACE: minisheet/sheet.py:95&quot;, &quot;TRACE: minisheet/evaluator.py:66&quot;, &quot;TRACE: minisheet/sheet.py:89&quot;], &quot;pytest&quot;: &quot;========================= 2 failed, 6 passed in 0.09s ==========================&quot;}</code></td></tr>
+<tr><td>20</td><td>+415.5s</td><td><span class='kind k-task_delivered'>task_delivered</span></td><td><code>{&quot;task&quot;: &quot;T3&quot;, &quot;worker&quot;: &quot;worker-1&quot;, &quot;round&quot;: 2}</code></td></tr>
+<tr><td>21</td><td>+429.1s</td><td><span class='kind k-gate_passed'>gate_passed</span></td><td><code>{&quot;task&quot;: &quot;T3&quot;, &quot;round&quot;: 2, &quot;pytest&quot;: &quot;============================== 8 passed in 0.08s ===============================&quot;}</code></td></tr>
+<tr><td>22</td><td>+429.7s</td><td><span class='kind k-task_passed'>task_passed</span></td><td><code>{&quot;task&quot;: &quot;T3&quot;, &quot;round&quot;: 2}</code></td></tr>
+<tr><td>23</td><td>+431.0s</td><td><span class='kind k-race_started'>race_started</span></td><td><code>{&quot;task&quot;: &quot;T4&quot;, &quot;module&quot;: &quot;minisheet/parser.py&quot;, &quot;strategies&quot;: [&quot;recursive_descent&quot;, &quot;shunting_yard&quot;]}</code></td></tr>
+<tr><td>24</td><td>+432.3s</td><td><span class='kind k-race_checkpoint'>race_checkpoint</span></td><td><code>{&quot;task&quot;: &quot;T4&quot;, &quot;checkpoint&quot;: &quot;race-T4-1797224761&quot;}</code></td></tr>
+<tr><td>25</td><td>+481.8s</td><td><span class='kind k-race_candidate'>race_candidate</span></td><td><code>{&quot;task&quot;: &quot;T4&quot;, &quot;strategy&quot;: &quot;recursive_descent&quot;, &quot;tests_passed&quot;: 10, &quot;tests_failed&quot;: 0, &quot;median_ms&quot;: 0.04553723000000195, &quot;stress_median_ms&quot;: 10.41498549999993}</code></td></tr>
+<tr><td>26</td><td>+561.3s</td><td><span class='kind k-race_candidate'>race_candidate</span></td><td><code>{&quot;task&quot;: &quot;T4&quot;, &quot;strategy&quot;: &quot;shunting_yard&quot;, &quot;tests_passed&quot;: 10, &quot;tests_failed&quot;: 0, &quot;median_ms&quot;: 0.045053999999999185, &quot;stress_median_ms&quot;: 10.640876599999949}</code></td></tr>
+<tr><td>27</td><td>+563.8s</td><td><span class='kind k-race_decided'>race_decided</span></td><td><code>{&quot;task&quot;: &quot;T4&quot;, &quot;winner&quot;: &quot;recursive_descent&quot;, &quot;results&quot;: {&quot;recursive_descent&quot;: {&quot;tests_passed&quot;: 10, &quot;tests_failed&quot;: 0, &quot;median_ms&quot;: 0.04553723000000195, &quot;stress_median_ms&quot;: 10.41498549999993}, &quot;shunting_yard&quot;: {&quot;tests_passed&quot;: 10, &quot;tests_failed&quot;: 0, &quot;median_ms&quot;: 0.045053999999999185, &quot;stress_median_ms&quot;: 10.640876599999949}}}</code></td></tr>
+<tr><td>28</td><td>+572.7s</td><td><span class='kind k-final_gate'>final_gate</span></td><td><code>{&quot;passed&quot;: false, &quot;pytest&quot;: &quot;========================= 1 failed, 25 passed in 0.10s =========================&quot;, &quot;failures&quot;: [&quot;TEST: tests/test_evaluator.py::test_range_outside_call_is_value_error - Asse...&quot;, &quot;DETAIL: AssertionError: assert &#x27;#NAME?&#x27; == &#x27;#VALUE!&#x27;&quot;, &quot;DETAIL: - #VALUE!&quot;, &quot;DETAIL: + #NAME?&quot;]}</code></td></tr>
+<tr><td>29</td><td>+626.1s</td><td><span class='kind k-final_repair'>final_repair</span></td><td><code>{&quot;round&quot;: 1, &quot;changed&quot;: [&quot;minisheet/parser.py&quot;]}</code></td></tr>
+<tr><td>30</td><td>+634.9s</td><td><span class='kind k-final_gate'>final_gate</span></td><td><code>{&quot;passed&quot;: true, &quot;pytest&quot;: &quot;============================== 26 passed in 0.10s ==============================&quot;, &quot;failures&quot;: []}</code></td></tr>
+<tr><td>31</td><td>+640.4s</td><td><span class='kind k-assembled'>assembled</span></td><td><code>{&quot;files&quot;: [&quot;minisheet/__init__.py&quot;, &quot;minisheet/ast.py&quot;, &quot;minisheet/errors.py&quot;, &quot;minisheet/evaluator.py&quot;, &quot;minisheet/lexer.py&quot;, &quot;minisheet/parser.py&quot;, &quot;minisheet/sheet.py&quot;]}</code></td></tr>
+<tr><td>32</td><td>+641.0s</td><td><span class='kind k-run_finished'>run_finished</span></td><td><code>{&quot;final_gate_passed&quot;: true}</code></td></tr></table>
+</body></html>
